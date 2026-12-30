@@ -1,5 +1,5 @@
 EE_BIN = dkong.elf
-EE_OBJS = src/main.o
+EE_OBJS = src/main.o src/ps2_sdl_hooks.o
 
 EE_CFLAGS += -O2 -Wall -Wno-unused-function
 EE_INCS += -I$(PS2SDK)/ports/include/SDL2 -I$(PS2SDK)/ports/include -I$(GSKIT)/include -Isrc
