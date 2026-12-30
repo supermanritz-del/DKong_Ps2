@@ -15,14 +15,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Python3
-        run: apk add --no-cache python3
+      - name: Install Python3 and Make
+        run: |
+          apk update
+          apk add --no-cache python3 make
+
+      - name: Verify PS2DEV environment
+        run: |
+          export PS2DEV=/usr/local/ps2dev
+          export PS2SDK=$PS2DEV/ps2sdk
+          export PATH=$PATH:$PS2DEV/bin:$PS2DEV/ee/bin:$PS2SDK/bin
+          which ee-gcc make
 
       - name: Extract CHR tiles from dkong.nes
         run: python3 tools/extract_chr.py dkong.nes src/chr_data.h
 
       - name: Compile PS2 ELF
-        run: make clean && make
+        run: |
+          export PS2DEV=/usr/local/ps2dev
+          export PS2SDK=$PS2DEV/ps2sdk
+          export PATH=$PATH:$PS2DEV/bin:$PS2DEV/ee/bin:$PS2SDK/bin
+          make clean && make
 
       - name: Upload ELF Artifact
         uses: actions/upload-artifact@v4
