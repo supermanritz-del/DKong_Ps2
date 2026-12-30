@@ -25,28 +25,10 @@ jobs:
         run: |
           set -e
           make --version
-          env | grep -iE 'ps2|path' || true
-          EE_GCC_PATH=$(find / -name "ee-gcc" -type f 2>/dev/null | head -n 1)
-          echo "EE_GCC_PATH=$EE_GCC_PATH"
-          if [ -z "$EE_GCC_PATH" ]; then
-            echo "ee-gcc nao encontrado no contentor"
-            exit 1
-          fi
-          EE_BIN_DIR=$(dirname "$EE_GCC_PATH")
-          PS2DEV_ROOT=$(dirname "$(dirname "$EE_BIN_DIR")")
-          echo "PS2DEV=$PS2DEV_ROOT" >> "$GITHUB_ENV"
-          if [ -d "$PS2DEV_ROOT/ps2sdk" ]; then
-            echo "PS2SDK=$PS2DEV_ROOT/ps2sdk" >> "$GITHUB_ENV"
-          elif [ -d "/usr/local/ps2dev/ps2sdk" ]; then
-            echo "PS2SDK=/usr/local/ps2dev/ps2sdk" >> "$GITHUB_ENV"
-          fi
-          echo "$EE_BIN_DIR" >> "$GITHUB_PATH"
-          if [ -d "$PS2DEV_ROOT/bin" ]; then
-            echo "$PS2DEV_ROOT/bin" >> "$GITHUB_PATH"
-          fi
-          if [ -d "$PS2DEV_ROOT/ps2sdk/bin" ]; then
-            echo "$PS2DEV_ROOT/ps2sdk/bin" >> "$GITHUB_PATH"
-          fi
+          echo "PS2DEV=$PS2DEV"
+          echo "PS2SDK=$PS2SDK"
+          echo "GSKIT=$GSKIT"
+          which mips64r5900el-ps2-elf-gcc || ls -la "$PS2DEV/ee/bin"
 
       - name: Extract CHR tiles from dkong.nes
         run: |
@@ -56,7 +38,6 @@ jobs:
       - name: Compile PS2 ELF
         run: |
           set -e
-          which ee-gcc make
           make clean && make
 
       - name: Upload ELF Artifact
