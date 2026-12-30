@@ -29,6 +29,7 @@ jobs:
           echo "PS2SDK=$PS2SDK"
           echo "GSKIT=$GSKIT"
           which mips64r5900el-ps2-elf-gcc || ls -la "$PS2DEV/ee/bin"
+          ls -la "$PS2SDK/ports/lib"/libSDL2* "$GSKIT/lib"/libgskit* 2>/dev/null || true
 
       - name: Extract CHR tiles from dkong.nes
         run: |
