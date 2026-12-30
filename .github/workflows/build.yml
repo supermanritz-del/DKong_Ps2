@@ -1,0 +1,31 @@
+name: Build Donkey Kong PS2 ELF (Complete)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ps2dev/ps2dev:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Python3
+        run: apk add --no-cache python3
+
+      - name: Extract CHR tiles from dkong.nes
+        run: python3 tools/extract_chr.py dkong.nes src/chr_data.h
+
+      - name: Compile PS2 ELF
+        run: make clean && make
+
+      - name: Upload ELF Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DKONG_PS2_ELF_COMPLETE
+          path: dkong.elf
